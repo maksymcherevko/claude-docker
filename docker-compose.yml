@@ -1,0 +1,24 @@
+services:
+  claude-dev:
+    build: .
+    container_name: claude-dev
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GITLAB_HOST=${GITLAB_HOST}
+    volumes:
+      - ${WORKSPACE_PATH}:/workspace
+      - ./mcp-servers:/mcp
+      - claude-home:/home/claude
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=512M
+
+volumes:
+  claude-home:
