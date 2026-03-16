@@ -1,0 +1,11 @@
+# One domain per line. These domains will be allowed through the proxy.
+# All other domains will be blocked.
+
+# Claude Code API (required)
+api.anthropic.com
+
+# Your GitLab/GitHub instance
+gitlab.example.com
+
+# Your Jira instance
+jira.example.com

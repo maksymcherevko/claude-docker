@@ -1,3 +1,4 @@
 .env
 .DS_Store
-mcp-servers/jira/.env
+mcp-servers/**/.env
+squid-proxy/whitelist.conf

@@ -1,13 +1,28 @@
 services:
+  squid-proxy:
+    build: ./squid-proxy
+    container_name: squid-proxy
+    volumes:
+      - ./squid-proxy/whitelist.conf:/etc/squid/whitelist.conf:ro
+    networks:
+      - internal
+      - external
+    restart: unless-stopped
+
   claude-dev:
-    build: .
+    build: ./claude-dev
     container_name: claude-dev
     stdin_open: true
     tty: true
     working_dir: /workspace
+    depends_on:
+      - squid-proxy
     environment:
       - GIT_TOKEN=${GIT_TOKEN}
       - GITLAB_HOST=${GITLAB_HOST}
+      - HTTP_PROXY=http://squid-proxy:3128
+      - HTTPS_PROXY=http://squid-proxy:3128
+      - NO_PROXY=localhost,127.0.0.1
     volumes:
       - ${WORKSPACE_PATH}:/workspace
       - ./mcp-servers:/mcp
@@ -19,6 +34,14 @@ services:
       - no-new-privileges:true
     tmpfs:
       - /tmp:size=512M
+    networks:
+      - internal
+
+networks:
+  internal:
+    internal: true
+  external:
+    driver: bridge
 
 volumes:
   claude-home:
